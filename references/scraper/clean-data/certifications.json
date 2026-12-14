@@ -1,0 +1,31 @@
+{
+  "certifications": [],
+  "bureau_veritas_claim": {
+    "bureau_veritas_tpi": "The company states machines are tested, certified and recommended by M/s Bureau Veritas for IOCL and HPCL, but no certificate or scope is extracted.",
+    "award_images": [
+      "https://autopackmachines.com/images/credentials/Autopack-SME-Award.jpg",
+      "https://autopackmachines.com/images/credentials/India5000-Nomination-Certificate-1.jpg"
+    ],
+    "claims_status": "unverified",
+    "source_url": "https://autopackmachines.com/about-us.html"
+  },
+  "awards": [
+    {
+      "name": "Autopack SME Award",
+      "image_url": "https://autopackmachines.com/images/credentials/Autopack-SME-Award.jpg",
+      "issuing_organisation": null,
+      "year": null,
+      "validity": null,
+      "verification_status": "unverified"
+    },
+    {
+      "name": "India5000 Nomination Certificate",
+      "image_url": "https://autopackmachines.com/images/credentials/India5000-Nomination-Certificate-1.jpg",
+      "issuing_organisation": null,
+      "year": null,
+      "validity": null,
+      "verification_status": "unverified_nomination_not_certification"
+    }
+  ],
+  "verification_status": "unverified"
+}

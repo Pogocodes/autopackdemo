@@ -1,0 +1,33 @@
+{
+  "testimonials": [
+    {
+      "quote": "Autopack Machines perform consistently and continuously, and this improves my productivity.",
+      "attribution": "One of our customers",
+      "company": null,
+      "source_url": "https://autopackmachines.com/about-us.html",
+      "verification": "unverified attribution details"
+    },
+    {
+      "quote": null,
+      "attribution": "Colgate Palmolive India Ltd",
+      "company": "Colgate Palmolive India Ltd",
+      "source_url": "https://autopackmachines.com/clientele.html",
+      "verification": "testimonial text not extracted"
+    },
+    {
+      "quote": null,
+      "attribution": "BPCL",
+      "company": "BPCL",
+      "source_url": "https://autopackmachines.com/clientele.html",
+      "verification": "testimonial text not extracted"
+    },
+    {
+      "quote": null,
+      "attribution": "Indian Oil Corporation Limited",
+      "company": "Indian Oil Corporation Limited",
+      "source_url": "https://autopackmachines.com/clientele.html",
+      "verification": "testimonial text not extracted"
+    }
+  ],
+  "policy": "No listed client should be converted into an endorsed testimonial without actual testimonial text."
+}

@@ -1,0 +1,10 @@
+AUTOPACK MACHINES — PORTABLE WEBSITE DEMO
+
+Files:
+- index.html
+- styles.css
+- script.js
+- README.md
+- assets/ (selected original Autopack product and factory images)
+
+The package is a standalone HTML/CSS/JavaScript recreation of the Framer landing-page design. It is not a native .framer project file.

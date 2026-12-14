@@ -1,0 +1,25 @@
+{
+  "corporate_office": {
+    "address": "101-C, Poonam Chambers, 'A' Wing, Dr. Annie Besant Road, Worli, Mumbai - 400018, India",
+    "telephone": "+91-22-40354800",
+    "email": "purchase@autopackmachines.com",
+    "website": "www.autopackmachines.com"
+  },
+  "works": [
+    {
+      "location": "Andheri (E), Mumbai",
+      "address": "C - 8 & 9, Ansa Industrial Estate, Saki Vihar Road, Sakinaka, Andheri (East), Mumbai – 400072, India."
+    },
+    {
+      "location": "Dombivli, Thane",
+      "address": "Plot No. 18, M.I.D.C, Phase II, Sagaon, Manpada Road, Dombivli – 421204, India."
+    },
+    {
+      "location": "New Mangalore, Karnataka",
+      "address": "Plot No. 42/B, Baikampady Industrial Area, New Mangalore – 575001, India."
+    }
+  ],
+  "source_urls": [
+    "https://autopackmachines.com/contact-us.html"
+  ]
+}

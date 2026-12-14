@@ -1,0 +1,219 @@
+{
+  "industries": [
+    "Pharmaceuticals",
+    "Cosmetics",
+    "Food",
+    "Oil",
+    "Chemicals",
+    "Adhesive",
+    "Engineering",
+    "Paper",
+    "Distilleries",
+    "FMCG",
+    "Paint",
+    "Personal care",
+    "Pesticides",
+    "Spices",
+    "Ayurvedic",
+    "Surgical/medical",
+    "Pulp and paper",
+    "Lubricants",
+    "Food and beverage",
+    "Transportation",
+    "Commercial",
+    "Industrial",
+    "Beverages"
+  ],
+  "applications": [
+    {
+      "name": "Powder Filling",
+      "types": [
+        "Powder Filling Machines",
+        "Coffee Powder",
+        "Pesticides",
+        "Talcum Powder",
+        "Turmeric Powder"
+      ],
+      "source_urls": [
+        "https://autopackmachines.com/powder-filling-machines.html",
+        "https://autopackmachines.com/coffee-powder-filling-machines.html",
+        "https://autopackmachines.com/pesticides-filling-machines.html",
+        "https://autopackmachines.com/talcum-powder-filling-machines.html",
+        "https://autopackmachines.com/turmeric-powder-filling-machines.html"
+      ]
+    },
+    {
+      "name": "Cream and Paste Filling",
+      "types": [
+        "Adhesive",
+        "Mayonnaise",
+        "Shampoo",
+        "Conditioner",
+        "Lotion",
+        "Honey",
+        "Body Cream",
+        "Body Lotion"
+      ],
+      "source_urls": [
+        "https://autopackmachines.com/adhesive-filling-machines.html",
+        "https://autopackmachines.com/mayonnaise-filling-machines.html",
+        "https://autopackmachines.com/shampoo-filling-machines.html",
+        "https://autopackmachines.com/conditioner-filling-machines.html",
+        "https://autopackmachines.com/lotion-filling-machines.html",
+        "https://autopackmachines.com/honey-filling-machines.html"
+      ]
+    },
+    {
+      "name": "Liquid and Oil Filling",
+      "types": [
+        "Sanitizer",
+        "Hair Oil",
+        "Edible Oil",
+        "Lube Oil",
+        "Hand wash",
+        "Lotion",
+        "Detergent",
+        "Pesticides"
+      ],
+      "source_urls": [
+        "https://autopackmachines.com/sanitizer-filling-machines.html",
+        "https://autopackmachines.com/hair-oil-filling-machines.html",
+        "https://autopackmachines.com/edible-oil-filling-machines.html",
+        "https://autopackmachines.com/lube-oil-filling-machines.html"
+      ]
+    },
+    {
+      "name": "Capping",
+      "types": [
+        "ROPP Capping",
+        "Pump Capping",
+        "Trigger Capping",
+        "Plug Pressing",
+        "Screw Capping"
+      ],
+      "source_urls": [
+        "https://autopackmachines.com/ropp-capping-machines.html",
+        "https://autopackmachines.com/pump-capping-machines.html",
+        "https://autopackmachines.com/plug-pressing-machines.html"
+      ]
+    },
+    {
+      "name": "Wrapping and Sealing",
+      "types": [
+        "Cartons",
+        "Bundles",
+        "Flow packs",
+        "Four-side sealed pouches",
+        "Foil sealing",
+        "Oral dissolvable strips",
+        "Surgical suture pouches"
+      ],
+      "source_urls": [
+        "https://autopackmachines.com/automatic-carton-overwrapping-machine-AW-120.html",
+        "https://autopackmachines.com/automatic-flow-wrap-machine-HT-80.html",
+        "https://autopackmachines.com/automatic-carton-collating-overwrapping-machine-CW-20.html",
+        "https://autopackmachines.com/roll-form-cut-and-seal-foil-sealing-machines.html",
+        "https://autopackmachines.com/oral-dissolvable-film-strip-packing-machines.html",
+        "https://autopackmachines.com/surgical-suture-packing-machines.html"
+      ]
+    },
+    {
+      "name": "Container Handling and Cleaning",
+      "types": [
+        "Bottle unscrambling",
+        "Bottle cleaning",
+        "Puck loading",
+        "Particle removal",
+        "Automatic de-pucking"
+      ],
+      "source_urls": [
+        "https://autopackmachines.com/bottle-unscrambler-machines.html",
+        "https://autopackmachines.com/air-jet-cleaning-machines.html",
+        "https://autopackmachines.com/auto-puck-loader-machines.html"
+      ]
+    }
+  ],
+  "products_by_application": {
+    "coffee": [
+      "PD-30",
+      "PF-45",
+      "PF-90",
+      "LPF-6",
+      "RPF-4",
+      "RPF-6",
+      "VF-4",
+      "VF-6",
+      "AVF-4",
+      "AVF-6",
+      "Cup Filler"
+    ],
+    "pesticides": [
+      "WF-1",
+      "AWF-1",
+      "AWF-2"
+    ],
+    "talcum_powder": [
+      "PD-30",
+      "PF-45",
+      "PF-90",
+      "LPF-6",
+      "RPF-4"
+    ],
+    "turmeric_powder": [
+      "PD-30",
+      "PF-45",
+      "PF-90",
+      "LPF-6",
+      "RPF-4"
+    ],
+    "adhesive": [
+      "CF-30",
+      "CF-30 TP/3P/4P",
+      "CF-45",
+      "CF-45 W",
+      "CF-45 W TP",
+      "CF-70",
+      "CF-70 TP"
+    ],
+    "mayonnaise": [
+      "CF-30",
+      "CF-30 TP",
+      "CF-45",
+      "CF-45 W",
+      "CF-45 W TP",
+      "CF-70",
+      "CF-70 TP"
+    ],
+    "shampoo_and_conditioner": [
+      "CF-30",
+      "CF-30 TP",
+      "CF-45",
+      "CF-45 W",
+      "CF-45 W TP",
+      "CF-45 W 3P",
+      "CF-70",
+      "CF-70 TP",
+      "RLF-4/6/8/10/12/16/20/24"
+    ],
+    "sanitizer": [
+      "LLF-2/4/6/8/10/12",
+      "LLF-WB/4/6/8/10/12/14/16"
+    ],
+    "hair_oil": [
+      "LLF-2/4/6/8/10/12",
+      "LLF-WB/4/6/8/10/12/14/16",
+      "RLF-4/6/8/10/12/16/20/24"
+    ],
+    "edible_oil": [
+      "LLF-2/4/6/8/10/12",
+      "LLF-WB/4/6/8/10/12/14/16",
+      "RLF-4/6/8/10/12/16/20/24"
+    ],
+    "lube_oil": [
+      "LLF-2/4/6/8/10/12",
+      "LLF-WB/4/6/8/10/12/14/16",
+      "RLF-4/6/8/10/12/16/20/24"
+    ]
+  },
+  "verification": "Models listed only under application pages are preserved verbatim; where no dedicated extracted product specification page exists, data is not upgraded to a dedicated product record."
+}

@@ -1,0 +1,363 @@
+{
+  "company": {
+    "legal_name": "Autopack Machines Pvt. Ltd.",
+    "formed": "1978",
+    "headquarters": "Mumbai, India",
+    "description": "Autopack Machines Pvt. Ltd was formed in 1978 to provide technical advisory and design services in packaging, along with design and development of specialized machines. The company manufactures automatic and semi-automatic packaging machines for clients across a wide range of sectors.",
+    "source_urls": [
+      "https://autopackmachines.com/about-us.html"
+    ]
+  },
+  "profile": {
+    "business_activity": [
+      "Technical advisory and packaging design services",
+      "Design and development of specialized machines",
+      "Manufacture of automatic and semi-automatic packaging machines",
+      "Turnkey project execution",
+      "Installation",
+      "After-sales service",
+      "Equipment selection"
+    ],
+    "specializations": [
+      "Turnkey solutions for the lube industry",
+      "Edible oil",
+      "Hair oil",
+      "Cream",
+      "Lotion filling",
+      "Oral strip packaging",
+      "Bottle unscrambling",
+      "Automatic puck loading",
+      "Depucking",
+      "Servo torque capping",
+      "Special-purpose machines"
+    ],
+    "source_urls": [
+      "https://autopackmachines.com/about-us.html"
+    ]
+  },
+  "history": [
+    {
+      "year": "1978",
+      "event": "Company established to manufacture and supply automatic and semi-automatic packaging machines."
+    },
+    {
+      "year": "1978",
+      "event": "First manufacturing unit set up at Saki Naka, Mumbai."
+    },
+    {
+      "year": "1978",
+      "event": "First machine designed and supplied to M/s Colgate for tooth powder filling."
+    },
+    {
+      "year": "1988",
+      "event": "Started an export company for exporting machines."
+    },
+    {
+      "year": "1988",
+      "event": "First export order successfully executed."
+    },
+    {
+      "year": "1988",
+      "event": "Second manufacturing unit started at Dombivli, Thane."
+    },
+    {
+      "year": "1998",
+      "event": "Third manufacturing unit started at Mangalore."
+    },
+    {
+      "year": "2005",
+      "event": "Commenced turnkey projects with sole responsibility for filling, capping and wrapping machines and allied equipment."
+    },
+    {
+      "year": "2007",
+      "event": "Started vertical integration."
+    },
+    {
+      "year": "2018",
+      "event": "Bagged first single largest order worth over Rs.10 crores from IOCL."
+    },
+    {
+      "year": "2018",
+      "event": "Started exports to the USA."
+    }
+  ],
+  "infrastructure": {
+    "summary": "The company states that it is headquartered in Mumbai with manufacturing facilities in Mumbai and Mangalore.",
+    "enclosed_area": "2000 sq. metres",
+    "open_land": "5000 sq. metres",
+    "power_supply": "200 HP capacity",
+    "standby_generators": "2",
+    "employees": "135",
+    "capabilities": [
+      "In-house tool room for precision component manufacturing",
+      "Innovation centre for customer-specific machine development",
+      "Microscopic precision component manufacturing",
+      "Automation to reduce manual labour and human error"
+    ],
+    "locations": [
+      "Mumbai",
+      "Mangalore"
+    ],
+    "source_urls": [
+      "https://autopackmachines.com/infrastructure.html",
+      "https://autopackmachines.com/contact-us.html"
+    ],
+    "verification": "extracted"
+  },
+  "services": {
+    "offerings": [
+      "Individual service and package services",
+      "Annual Maintenance Contracts",
+      "Original spare parts support",
+      "Domestic and overseas after-sales support"
+    ],
+    "service_email": "purchase@autopackmachines.com",
+    "service_phone": "+91-22-40354800",
+    "spares_request_data": [
+      "Machine type",
+      "Machine number",
+      "Part number"
+    ],
+    "source_urls": [
+      "https://autopackmachines.com/services.html"
+    ]
+  },
+  "global_presence": {
+    "scope": "Presence in industries across all corners of the world",
+    "regions": [
+      "Middle East",
+      "Africa",
+      "USA",
+      "Australia",
+      "New Zealand",
+      "Five continents"
+    ],
+    "claims": [
+      "Machines are used in developed and developing countries abroad",
+      "Nation presence across five continents"
+    ],
+    "source_urls": [
+      "https://autopackmachines.com/global-presence.html",
+      "https://autopackmachines.com/about-us.html"
+    ],
+    "verification": "extracted"
+  },
+  "contact": {
+    "corporate_office": {
+      "address": "101-C, Poonam Chambers, 'A' Wing, Dr. Annie Besant Road, Worli, Mumbai - 400018, India",
+      "telephone": "+91-22-40354800",
+      "email": "purchase@autopackmachines.com",
+      "website": "www.autopackmachines.com"
+    },
+    "works": [
+      {
+        "location": "Andheri (E), Mumbai",
+        "address": "C - 8 & 9, Ansa Industrial Estate, Saki Vihar Road, Sakinaka, Andheri (East), Mumbai – 400072, India."
+      },
+      {
+        "location": "Dombivli, Thane",
+        "address": "Plot No. 18, M.I.D.C, Phase II, Sagaon, Manpada Road, Dombivli – 421204, India."
+      },
+      {
+        "location": "New Mangalore, Karnataka",
+        "address": "Plot No. 42/B, Baikampady Industrial Area, New Mangalore – 575001, India."
+      }
+    ],
+    "source_urls": [
+      "https://autopackmachines.com/contact-us.html"
+    ]
+  },
+  "group_companies": [
+    {
+      "name": "Kunnath Engineering Industries (P) Ltd",
+      "description": "Machine shop with 40 years of engineering component and spare-manufacturing experience; undertakes small-batch production jobs.",
+      "source_url": "https://autopackmachines.com/about-us.html"
+    },
+    {
+      "name": "Perfect Products & Appliances (P) Ltd",
+      "description": "Merchant exporter of packaging machines and engineering components with over 30 years of experience.",
+      "source_url": "https://autopackmachines.com/about-us.html",
+      "export_destinations": [
+        "USA",
+        "Australia",
+        "New Zealand",
+        "Sweden",
+        "South Africa",
+        "Uganda",
+        "Kenya",
+        "Tanzania",
+        "Lebanon",
+        "Syria",
+        "Jordan",
+        "Dubai",
+        "Muscat",
+        "Kuwait",
+        "Saudi Arabia",
+        "Malaysia",
+        "Hong Kong",
+        "Nepal",
+        "Bangladesh",
+        "Sri Lanka"
+      ]
+    }
+  ],
+  "national_clients": [
+    "Alkem Laboratories Ltd.",
+    "Abbott Healthcare Pvt Ltd",
+    "Adani Wilmar Ltd",
+    "Kerry Ingredients India Pvt Ltd",
+    "Lotus Surgicals Pvt Ltd",
+    "Lyka labs ltd",
+    "Ankur Oil Industries",
+    "Apis India Limited",
+    "The Arya Vaidya Pharmacy (Coimbatore) Ltd",
+    "Bharat Petroleum Corporation Limited",
+    "Bhabha Atomic Research Centre",
+    "Vithoba Industries Pvt. Ltd",
+    "Lupin Limited",
+    "Bajaj Consumer Care Ltd",
+    "Blendpack",
+    "Marico Limited",
+    "Budge Budge Refineries Ltd",
+    "Cachet Pharmaceuticals Pvt. Ltd.",
+    "Mother Dairy Fruit & Vegetable Pvt Ltd",
+    "Cadila Health Care Ltd.",
+    "Mondelez India Foods Private Limited",
+    "3M India Ltd",
+    "Castrol India Limited",
+    "Cavin Kare Pvt. Ltd.",
+    "Charak Pharma Pvt. Ltd",
+    "Cipla Ltd",
+    "N K Proteins Pvt Ltd",
+    "Nikhil Adhesives Ltd",
+    "Colgate Palmolive (India) Ltd.",
+    "Dabur India Ltd.",
+    "Nu Therapeutics Pvt. Ltd.",
+    "Dr. Reddy's Laboratories Ltd",
+    "Olivia Healthcare Industries",
+    "E.I.Dupont India Pvt Limited",
+    "Pidilite Industries Ltd.",
+    "Emami Ltd.",
+    "Plethico Pharmaceuticals Limited",
+    "Excel Industries Ltd.",
+    "FDC Limited",
+    "Cremica Food Industries Ltd",
+    "Schaeffler India Limited",
+    "Reckitt Benckiser (I) Ltd.",
+    "G. D. Pharmaceuticals Ltd.",
+    "Savita Oil Technologies Ltd",
+    "Gemini Edibles And Fats India Pvt Ltd",
+    "Sandoz India pvt Ltd",
+    "Glaxosmithkline Pharmaceuticals Ltd",
+    "Saraf Trading Corporation Pvt. Ltd",
+    "Godrej Consumer Products Ltd",
+    "T.S.R & Co, Madras",
+    "Sun Pharmaceutical Industries Ltd",
+    "The Vanity Case Group Of Companies",
+    "Tevapharma India Private Ltd.",
+    "Gulf Oil Lubricants India Limited",
+    "HMT Bearings Limited",
+    "Tide water oil co. (India) Ltd",
+    "Heinz India Pvt. Ltd.",
+    "Torrent Pharmaceuticals Ltd",
+    "SKF India Ltd",
+    "Herbal Concepts Health Care Pvt. Ltd",
+    "UPL Limited",
+    "The Himalaya Drug Company",
+    "Velnik India Pvt Ltd",
+    "Hindustan Unilever Limited",
+    "Hindustan Petroleum Corporation Limited",
+    "Yodeva Plastics Pvt. Ltd.",
+    "Zim Laboratories Ltd",
+    "Indian Oil Corporation Ltd.",
+    "Kellogg India Pvt. Ltd.",
+    "KSE Limited",
+    "Johnson & Johnson Private Limited",
+    "Jyothy Labs Limited",
+    "Karnataka Soaps & Detergents Ltd.",
+    "Shilpa Medicare Ltd"
+  ],
+  "international_clients": [
+    "Aldrich Chemical Co., U.S.A.",
+    "Azur Sa, Cameroon",
+    "Canon Chemicals Ltd",
+    "Chemi & Cotex Industries Ltd",
+    "Chemical & Alllied Products, Nigeria",
+    "Citrol Lubricants LLC, UAE",
+    "Cormat Nigeria Limited",
+    "Dover Cosmetics Limited",
+    "Falcon Chemicals Ltd",
+    "Ghandour Cosmetics Ltd",
+    "GlaxoSmithKline Srilanka",
+    "Gulf Centre for Soap and Chemical Industries LLC",
+    "Kohinoor Chemical Company (Bangladesh) Limited",
+    "Kuwait Lube Oil Company",
+    "Lanka lubricants, sri lanka",
+    "Mamujee Products Ltd",
+    "Marsavco SA, DRC",
+    "Mutual Food Products Ltd, Bangladesh",
+    "Nova Products sprl Congo",
+    "Pidilite Speciality Chemicals BD Pvt. Ltd.",
+    "PT. Indah Kiat Pulp & Paper TBK",
+    "Purechem Industries Limited",
+    "Strength of Nature LLC",
+    "Unilever Sri Lanka Limited"
+  ],
+  "testimonials": [
+    {
+      "quote": "Autopack Machines perform consistently and continuously, and this improves my productivity.",
+      "attribution": "One of our customers",
+      "company": null,
+      "source_url": "https://autopackmachines.com/about-us.html",
+      "verification": "unverified attribution details"
+    },
+    {
+      "quote": null,
+      "attribution": "Colgate Palmolive India Ltd",
+      "company": "Colgate Palmolive India Ltd",
+      "source_url": "https://autopackmachines.com/clientele.html",
+      "verification": "testimonial text not extracted"
+    },
+    {
+      "quote": null,
+      "attribution": "BPCL",
+      "company": "BPCL",
+      "source_url": "https://autopackmachines.com/clientele.html",
+      "verification": "testimonial text not extracted"
+    },
+    {
+      "quote": null,
+      "attribution": "Indian Oil Corporation Limited",
+      "company": "Indian Oil Corporation Limited",
+      "source_url": "https://autopackmachines.com/clientele.html",
+      "verification": "testimonial text not extracted"
+    }
+  ],
+  "certifications_and_credentials": {
+    "bureau_veritas_tpi": "The company states machines are tested, certified and recommended by M/s Bureau Veritas for IOCL and HPCL, but no certificate or scope is extracted.",
+    "award_images": [
+      "https://autopackmachines.com/images/credentials/Autopack-SME-Award.jpg",
+      "https://autopackmachines.com/images/credentials/India5000-Nomination-Certificate-1.jpg"
+    ],
+    "claims_status": "unverified",
+    "source_url": "https://autopackmachines.com/about-us.html"
+  },
+  "company_claims": {
+    "5000_plus_machines": "Over 5000+ automatic and semi-automatic packaging machines installed",
+    "over_1000_satisfied_customers": "More than a thousand satisfied customers",
+    "experience": "Over four decades of experience",
+    "status": "extracted company claims; independent confirmation not available in extracted files",
+    "source_url": "https://autopackmachines.com/"
+  },
+  "careers": {
+    "policy": "Company recruiting qualified, talented and dedicated personnel",
+    "cv_submission": "Full name, email, mobile and PDF/Word CV",
+    "source_url": "https://autopackmachines.com/careers.html"
+  },
+  "media": {
+    "status": "Details available in shortly",
+    "source_url": "https://autopackmachines.com/media.html"
+  },
+  "verification_status": "extracted_with_unverified_claims",
+  "raw_extraction_notes": "Second-pass live site revisit unavailable because the host refused HTTPS connections."
+}
