@@ -3,10 +3,10 @@
 
 import {
   type CSSProperties,
-  useLayoutEffect,
   useMemo,
   useRef,
   useSyncExternalStore,
+  useLayoutEffect,
 } from "react";
 import Image from "next/image";
 import gsap from "gsap";
@@ -15,47 +15,6 @@ import { SplitText } from "gsap/SplitText";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, SplitText);
-}
-
-/* Inline stand-in for @gsap/react's useGSAP. Mirrors its default
-   `revertOnUpdate: false`: one gsap.context lives for the component's
-   lifetime, the callback is re-added when dependencies change, and the
-   context is reverted only on unmount. A callback may return its own
-   cleanup, which runs before the next re-add and on unmount. */
-function useGSAP(
-  callback: () => void | (() => void),
-  options?: {
-    dependencies?: unknown[];
-    scope?: { current: Element | null } | Element | null;
-  }
-) {
-  const deps = options?.dependencies ?? [];
-  const scope = options?.scope;
-  const ctxRef = useRef<gsap.Context | null>(null);
-  const cleanupRef = useRef<(() => void) | undefined>(undefined);
-
-  useLayoutEffect(() => {
-    const el =
-      scope && typeof scope === "object" && "current" in scope
-        ? scope.current
-        : (scope as Element | null);
-    ctxRef.current = gsap.context(() => {}, el ?? undefined);
-    return () => {
-      cleanupRef.current?.();
-      cleanupRef.current = undefined;
-      ctxRef.current?.revert();
-      ctxRef.current = null;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useLayoutEffect(() => {
-    if (!ctxRef.current) return;
-    cleanupRef.current?.();
-    const ret = ctxRef.current.add(callback);
-    cleanupRef.current = typeof ret === "function" ? ret : undefined;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, deps);
 }
 
 export type TimelineMilestone = {
@@ -85,6 +44,7 @@ export type TimelineProps = {
 };
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+const MOBILE_TIMELINE_QUERY = "(max-width: 600px)";
 
 function subscribeToReducedMotion(callback: () => void) {
   if (typeof window === "undefined") return () => {};
@@ -113,6 +73,18 @@ function usePrefersReducedMotion() {
   );
 }
 
+function useMobileTimeline() {
+  return useSyncExternalStore(
+    (callback) => {
+      const mediaQueryList = window.matchMedia(MOBILE_TIMELINE_QUERY);
+      mediaQueryList.addEventListener("change", callback);
+      return () => mediaQueryList.removeEventListener("change", callback);
+    },
+    () => window.matchMedia(MOBILE_TIMELINE_QUERY).matches,
+    () => false,
+  );
+}
+
 export default function Timeline({
   title = "Milestones in the making of Autopack.",
   periodLabel = "1978 — 2018",
@@ -127,8 +99,10 @@ export default function Timeline({
   milestones,
 }: TimelineProps) {
   const sectionRef = useRef<HTMLElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
   const wholeSliderRef = useRef<HTMLDivElement>(null);
   const reducedMotion = usePrefersReducedMotion();
+  const mobileLayout = useMobileTimeline();
   const allJourneyItems = useMemo<JourneyItem[]>(
     () => [...milestones].sort((a, b) => Number(a.year) - Number(b.year)),
     [milestones],
@@ -141,6 +115,10 @@ export default function Timeline({
     () => allJourneyItems.filter((_, index) => index % 2 === 1),
     [allJourneyItems],
   );
+  const panelWidth = Math.max(
+    (topJourneyData.length * 30 + Math.max(0, topJourneyData.length - 1) * 15) / 0.8,
+    (bottomJourneyData.length * 25 + Math.max(0, bottomJourneyData.length - 1) * 20 + 7) / 0.66,
+  ) + 2;
   const animationDuration = duration ?? scrollDuration;
   const normalizedDuration = Math.max(0.2, animationDuration);
   const sectionStyle: CSSProperties = {
@@ -154,189 +132,106 @@ export default function Timeline({
     color: mutedTextColor,
   };
 
-  useGSAP(() => {
+  useLayoutEffect(() => {
     const section = sectionRef.current;
+    const viewport = viewportRef.current;
+    const track = wholeSliderRef.current;
+    if (!section || !viewport || !track) return;
 
-    if (!section) return;
-    if (reducedMotion) {
-      gsap.set(wholeSliderRef.current, { clearProps: "transform" });
+    if (reducedMotion || mobileLayout || allJourneyItems.length === 0) {
+      gsap.set(track, { clearProps: "transform" });
       return;
     }
 
-    const isMobile = window.innerWidth < 600;
-    const slidePercent = isMobile ? -57 : -65;
-    const lineWidth = isMobile ? "65%" : "98%";
-    const lineStart = isMobile ? "top 30%" : "top 25%";
-    const slideEnd = isMobile ? "82% 50%" : "92% bottom";
-    const lineEnd = isMobile ? "80% 50%" : "92% bottom";
+    const context = gsap.context(() => {
+      const titleSplits: Partial<Record<string, SplitTextInstance>> = {};
+      const descriptionSplits: Partial<Record<string, SplitTextInstance>> = {};
+      const trackWidth = 5 + 30 + 5 + panelWidth + 5;
+      gsap.set(track, { width: `${trackWidth}vw`, x: 0 });
+      let horizontal: gsap.core.Timeline | undefined;
 
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: section,
-        start: "top top",
-        end: slideEnd,
-        scrub: true,
-      },
-      defaults: {
-        ease: "none",
-      },
-    });
+      const build = () => {
+        const horizontalDistance = Math.max(0, track.scrollWidth - viewport.clientWidth);
+        if (horizontalDistance < 1) return;
 
-    tl.fromTo(
-      wholeSliderRef.current,
-      { xPercent: 0 },
-      { xPercent: slidePercent },
-    );
+        const line = section.querySelector<HTMLElement>(".journey-line");
+        const items = allJourneyItems;
 
-    gsap.to(".journey-line", {
-      width: lineWidth,
-      ease: "none",
-      scrollTrigger: {
-        trigger: section,
-        start: lineStart,
-        end: lineEnd,
-        scrub: true,
-      },
-    });
-  }, { dependencies: [reducedMotion], scope: sectionRef });
-
-  useGSAP(() => {
-    const section = sectionRef.current;
-
-    if (!section) return;
-
-    const items = allJourneyItems;
-
-    if (reducedMotion) {
-      items.forEach((item) => {
-        gsap.set(`.jl-${item.id}`, { scaleY: 1 });
-        gsap.set(`.jd-${item.id}`, { scale: 1 });
-        gsap.set(`.title-${item.id}`, { opacity: 1, clearProps: "transform" });
-        gsap.set(`.description-${item.id}`, {
-          opacity: 1,
-          clearProps: "transform",
+        items.forEach((item) => {
+          const title = section.querySelector<HTMLElement>(`.title-${item.id}`);
+          const description = section.querySelector<HTMLElement>(`.description-${item.id}`);
+          if (title) titleSplits[item.id] = new SplitText(title, { type: "lines", mask: "lines" });
+          if (description) descriptionSplits[item.id] = new SplitText(description, { type: "lines", mask: "lines" });
+          gsap.set(`.jl-${item.id}`, {
+            scaleY: 0,
+            transformOrigin: topJourneyData.some((topItem) => topItem.id === item.id) ? "bottom bottom" : "top top",
+          });
+          gsap.set(`.jd-${item.id}`, { scale: 0 });
         });
-      });
-      return;
-    }
 
-    items.forEach((item) => {
-      gsap.set(`.jl-${item.id}`, {
-        scaleY: 0,
-        transformOrigin: "bottom bottom",
-      });
-      gsap.set(`.jd-${item.id}`, { scale: 0 });
-      gsap.set(`.title-${item.id}`, { opacity: 1 });
-      gsap.set(`.description-${item.id}`, { opacity: 1 });
-    });
-
-    const titleSplits: Partial<Record<string, SplitTextInstance>> = {};
-    const descriptionSplits: Partial<Record<string, SplitTextInstance>> = {};
-
-    items.forEach((item) => {
-      titleSplits[item.id] = new SplitText(`.title-${item.id}`, {
-        type: "chars, words, lines",
-        mask: "lines",
-      });
-
-      descriptionSplits[item.id] = new SplitText(`.description-${item.id}`, {
-        type: "chars, words, lines",
-        mask: "lines",
-      });
-    });
-
-    const createItemTimeline = (
-      item: JourneyItem,
-      startPos: number,
-      endPos: number,
-    ) => {
-      const lineSelector = `.jl-${item.id}`;
-      const dotSelector = `.jd-${item.id}`;
-      const titleLines = titleSplits[item.id]?.lines || [];
-      const descriptionLines = descriptionSplits[item.id]?.lines || [];
-
-      const isTop = topJourneyData.some((topItem) => topItem.id === item.id);
-
-      if (!isTop) {
-        gsap.set(lineSelector, { transformOrigin: "top top" });
-      }
-
-      const timeline = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: `${startPos}% 30%`,
-          end: `${endPos}% 50%`,
-          scrub: true,
-        },
-      });
-
-      timeline
-        .to(lineSelector, {
-          scaleY: 1,
-          duration: normalizedDuration * 0.4,
-        })
-        .to(
-          dotSelector,
-          {
-            scale: 1,
-            duration: normalizedDuration * 0.4,
+        const timeline = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: {
+            trigger: section,
+            pin: section,
+            start: "top top",
+            end: `+=${horizontalDistance}`,
+            scrub: true,
+            pinSpacing: true,
+            invalidateOnRefresh: true,
+            anticipatePin: 1,
           },
-          "<",
-        )
-        .fromTo(
-          titleLines,
-          { y: 100 },
-          {
-            y: 0,
-            delay: -0.8 * normalizedDuration,
-            duration: normalizedDuration,
-            stagger: 0.02,
-            ease: "power2.out",
-          },
-        )
-        .fromTo(
-          descriptionLines,
-          { y: 100 },
-          {
-            y: 0,
-            duration: normalizedDuration,
-            stagger: 0.02,
-            ease: "power2.out",
-          },
-          "<",
-        );
+        });
+        timeline.to(track, { x: -horizontalDistance, duration: 1 }, 0);
+        if (line) timeline.to(line, { width: "98%", duration: 1 }, 0);
 
-      return timeline;
-    };
+        items.forEach((item, index) => {
+          const position = items.length === 1 ? 0.08 : 0.04 + (index / (items.length - 1)) * 0.62;
+          const titleLines = titleSplits[item.id]?.lines ?? [];
+          const descriptionLines = descriptionSplits[item.id]?.lines ?? [];
+          timeline
+            .to(`.jl-${item.id}`, { scaleY: 1, duration: Math.min(0.12, normalizedDuration * 0.08) }, position)
+            .to(`.jd-${item.id}`, { scale: 1, duration: Math.min(0.12, normalizedDuration * 0.08) }, position)
+            .fromTo(titleLines, { yPercent: 100 }, { yPercent: 0, duration: Math.min(0.16, normalizedDuration * 0.12), stagger: 0.02, ease: "power2.out" }, position + 0.08)
+            .fromTo(descriptionLines, { yPercent: 100 }, { yPercent: 0, duration: Math.min(0.16, normalizedDuration * 0.12), stagger: 0.02, ease: "power2.out" }, position + 0.08);
+        });
+        return timeline;
+      };
 
-    const positions = items.map((_, index): readonly [number, number] => {
-      const start = items.length === 1 ? 42 : 8 + index * (78 / (items.length - 1));
-      return [start, Math.min(start + 18, 99)];
-    });
-
-    items.forEach((item, index) => {
-      const [startPos, endPos] = positions[index];
-      createItemTimeline(item, startPos, endPos);
-    });
-
-    const handleResize = () => {
+      horizontal = build();
+      const resizeObserver = new ResizeObserver(() => {
+        horizontal?.scrollTrigger?.kill();
+        horizontal?.kill();
+        Object.values(titleSplits).forEach((split) => split?.revert());
+        Object.values(descriptionSplits).forEach((split) => split?.revert());
+        Object.keys(titleSplits).forEach((key) => delete titleSplits[key]);
+        Object.keys(descriptionSplits).forEach((key) => delete descriptionSplits[key]);
+        horizontal = build();
+        ScrollTrigger.refresh();
+      });
+      resizeObserver.observe(viewport);
+      const refresh = () => ScrollTrigger.refresh();
+      window.addEventListener("load", refresh);
       ScrollTrigger.refresh();
-    };
 
-    window.addEventListener("resize", handleResize);
+      return () => {
+        resizeObserver.disconnect();
+        window.removeEventListener("load", refresh);
+        horizontal?.scrollTrigger?.kill();
+        horizontal?.kill();
+        Object.values(titleSplits).forEach((split) => split?.revert());
+        Object.values(descriptionSplits).forEach((split) => split?.revert());
+      };
+    }, section);
 
-    return () => {
-      Object.values(titleSplits).forEach((split) => split?.revert?.());
-      Object.values(descriptionSplits).forEach((split) => split?.revert?.());
-      window.removeEventListener("resize", handleResize);
-    };
-  }, { dependencies: [normalizedDuration, reducedMotion, allJourneyItems, topJourneyData], scope: sectionRef });
+    return () => context.revert();
+  }, [allJourneyItems, mobileLayout, normalizedDuration, panelWidth, reducedMotion, topJourneyData]);
 
   return (
     <section
       ref={sectionRef}
       id="journey"
-      className={`timeline-journey relative w-full ${reducedMotion ? "timeline-journey--reduced" : "h-[200vw] max-[600px]:h-[400vh]"}`}
+      className="timeline-journey relative w-full"
       style={sectionStyle}
     >
       <h2 className="sr-only">{title}</h2>
@@ -365,10 +260,10 @@ export default function Timeline({
         </div>
       </div>
       <div className="timeline-journey__animated" aria-hidden="true">
-      <div className="h-screen w-screen sticky top-[0%] pt-[10%] overflow-hidden max-[600px]:top-[5%]">
+      <div ref={viewportRef} className="timeline-journey__viewport">
         <div
           ref={wholeSliderRef}
-          className="mr-[2vw] flex h-[30vw] w-[240vw] items-center gap-[5vw] px-[5vw] max-[600px]:h-[80vh] max-[600px]:w-[800vw] max-[600px]:px-[7vw]"
+          className="timeline-journey__track mr-[2vw] flex h-[30vw] items-center gap-[5vw] px-[5vw]"
         >
           <div className="relative h-full w-[30vw] shrink-0 overflow-hidden rounded-[1vw] max-[600px]:h-[65vw] max-[600px]:w-[85vw] max-[600px]:rounded-[5vw]">
             <Image
@@ -381,7 +276,7 @@ export default function Timeline({
             />
           </div>
 
-          <div className="relative h-full w-full">
+          <div className="timeline-journey__panel relative h-full" style={{ width: `${panelWidth}vw` }}>
             <div className="absolute left-0 top-[49%] flex h-fit w-full -translate-y-1/2 items-center">
               <div
                 className="h-[.8vw] max-[600px]:h-[2vw] max-[600px]:w-[2vw] w-[.8vw] rounded-full"
