@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { EnquiryBand, PageHero } from '@/components/site/primitives'
 import { GlobalPresenceGlobe } from '@/components/company/global-presence-globe'
 import Timeline from '@/components/ui/timeline'
+import { SpotlightCard } from '@/components/ui/spotlight-card'
 import { groupCompanies, historyTimeline, keyFacts, sectors } from '@/lib/company'
 
 export const metadata: Metadata = {
@@ -54,7 +55,22 @@ export default function AboutPage() {
 
       <section className="about-group">
         <div className="about-group__image"><Image src="/img/plant/2.jpg" alt="Equipment and manufacturing work at Autopack" fill sizes="(min-width: 900px) 40vw, 100vw" className="object-cover" /></div>
-        <div className="about-group__copy"><p className="about-eyebrow">Group companies</p><h2>Engineering capabilities around the machine.</h2>{groupCompanies.map((group) => <article key={group.name}><h3>{group.name}</h3><p>{group.text}</p></article>)}<a href="/infrastructure" className="about-link">Explore infrastructure <ArrowUpRight size={16} aria-hidden="true" /></a></div>
+        <div className="about-group__copy">
+          <p className="about-eyebrow">Group companies</p>
+          <h2>Engineering capabilities around the machine.</h2>
+          <div className="about-group__cards">
+            {groupCompanies.map((group, index) => (
+              <SpotlightCard key={group.name} customSize glowColor={index === 0 ? 'blue' : 'orange'} className="about-group__card">
+                <article>
+                  <p className="about-group__card-label">Group company</p>
+                  <h3>{group.name}</h3>
+                  <p>{group.text}</p>
+                </article>
+              </SpotlightCard>
+            ))}
+          </div>
+          <a href="/infrastructure" className="about-link">Explore infrastructure <ArrowUpRight size={16} aria-hidden="true" /></a>
+        </div>
       </section>
       <EnquiryBand />
     </>
