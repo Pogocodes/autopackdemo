@@ -424,3 +424,46 @@
     animation: none;
   }
 }
+
+/* Split-panel scroll adventure for featured machines */
+.atlas-adventure { position:relative; outline:none; }
+.atlas-adventure:focus-visible { outline:2px solid #244de3; outline-offset:4px; }
+.atlas-adventure__stage { position:relative; height:clamp(440px,52vw,650px); min-height:440px; overflow:hidden; background:#f7f9fb; }
+.atlas-adventure__page { position:absolute; inset:0; }
+.atlas-adventure__half { position:absolute; top:0; width:50%; height:100%; transition:transform 850ms cubic-bezier(.76,0,.24,1); }
+.atlas-adventure__half--left { left:0; }
+.atlas-adventure__half--right { left:50%; }
+.atlas-adventure__image-panel { position:relative; width:100%; height:100%; overflow:hidden; background:#f7f9fb; }
+.atlas-adventure__image { object-fit:contain; padding:clamp(1.25rem,4vw,4rem); }
+.atlas-adventure__image-label { position:absolute; left:1rem; bottom:1rem; padding:.5rem .65rem; background:rgba(23,45,61,.8); color:#fff; font:500 .62rem var(--font-plex-mono),monospace; letter-spacing:.08em; text-transform:uppercase; }
+.atlas-adventure__copy-panel { display:flex; height:100%; flex-direction:column; justify-content:center; padding:clamp(1.4rem,5vw,5.5rem); background:#eaf1f7; color:#172d3d; }
+.atlas-adventure__model { color:#244de3; font:500 .65rem/1.6 var(--font-plex-mono),monospace; letter-spacing:.08em; text-transform:uppercase; }
+.atlas-adventure__copy-panel h3 { max-width:12ch; margin-top:1rem; font-size:clamp(1.8rem,3.2vw,3.3rem); font-weight:600; line-height:1.02; letter-spacing:-.05em; }
+.atlas-adventure__summary { max-width:32rem; margin-top:1rem; color:#586b78; font-size:clamp(.86rem,1.1vw,1rem); line-height:1.7; }
+.atlas-adventure__link { display:inline-flex; width:max-content; align-items:center; gap:.6rem; margin-top:1.8rem; color:#172d3d; font-size:.8rem; font-weight:650; }
+.atlas-adventure__link svg { transition:transform .2s; }
+.atlas-adventure__link:hover svg { transform:translate(2px,-2px); }
+.atlas-adventure__controls { display:flex; align-items:center; gap:1rem; padding:1rem 0; border-bottom:1px solid rgba(23,45,61,.2); }
+.atlas-adventure__counter { color:#172d3d; font:500 .67rem var(--font-plex-mono),monospace; }
+.atlas-adventure__counter i { padding:0 .25rem; color:#8393a0; font-style:normal; }
+.atlas-adventure__progress { display:flex; flex:1; gap:.35rem; }
+.atlas-adventure__progress span { height:2px; flex:1; background:rgba(23,45,61,.18); transition:background-color .3s; }
+.atlas-adventure__progress span.is-active { background:#244de3; }
+.atlas-adventure__buttons { display:flex; gap:.4rem; }
+.atlas-adventure__buttons button { display:grid; width:2.5rem; height:2.5rem; place-items:center; border:1px solid rgba(23,45,61,.22); color:#172d3d; transition:background-color .2s,color .2s; }
+.atlas-adventure__buttons button:hover:not(:disabled) { background:#172d3d; color:#fff; }
+.atlas-adventure__buttons button:disabled { opacity:.35; cursor:not-allowed; }
+.atlas-adventure__hint { display:flex; align-items:center; gap:.4rem; margin-top:.65rem; color:#586b78; font:500 .6rem var(--font-plex-mono),monospace; letter-spacing:.08em; text-transform:uppercase; }
+@media (max-width:700px) {
+  .atlas-adventure__stage { height:clamp(560px,120vw,760px); min-height:560px; }
+  .atlas-adventure__half { width:100%; height:50%; }
+  .atlas-adventure__half--left { top:0; left:0; }
+  .atlas-adventure__half--right { top:50%; left:0; }
+  .atlas-adventure__image { padding:1rem; }
+  .atlas-adventure__copy-panel { padding:1.3rem; }
+  .atlas-adventure__copy-panel h3 { font-size:clamp(1.6rem,8vw,2.4rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atlas-adventure__half, .atlas-adventure__progress span, .atlas-adventure__link svg { transition:none; }
+}
+
