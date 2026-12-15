@@ -10,10 +10,11 @@ export function HeroVideo() {
 
   useEffect(() => {
     const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const compact = window.matchMedia('(max-width: 639px)')
     if (!wrapper.current) return
     let observer: IntersectionObserver | undefined
     const observeHero = () => {
-      if (media.matches || observer || !wrapper.current) return
+      if (media.matches || compact.matches || observer || !wrapper.current) return
       observer = new IntersectionObserver(([entry]) => {
         if (entry.isIntersecting) {
           setActive(true)
@@ -24,8 +25,10 @@ export function HeroVideo() {
       observer.observe(wrapper.current)
     }
     const handleMotionChange = () => {
-      if (media.matches) {
+      if (media.matches || compact.matches) {
         video.current?.pause()
+        video.current?.removeAttribute('src')
+        video.current?.load()
         setActive(false)
         observer?.disconnect()
         observer = undefined
@@ -33,7 +36,12 @@ export function HeroVideo() {
     }
     observeHero()
     media.addEventListener('change', handleMotionChange)
-    return () => { observer?.disconnect(); media.removeEventListener('change', handleMotionChange) }
+    compact.addEventListener('change', handleMotionChange)
+    return () => {
+      observer?.disconnect()
+      media.removeEventListener('change', handleMotionChange)
+      compact.removeEventListener('change', handleMotionChange)
+    }
   }, [])
 
   useEffect(() => {
@@ -46,7 +54,7 @@ export function HeroVideo() {
 
   return (
     <div className="atlas-hero-video" ref={wrapper}>
-      <Image src="/img/plant/2.jpg" alt="Monoblock liquid filling and capping machinery on a production floor" fill priority sizes="(min-width: 1100px) 62vw, 100vw" className="atlas-hero__image" />
+      <Image src="/img/plant/2.jpg" alt="" fill priority sizes="100vw" className="atlas-hero__image" />
       <video ref={video} className="atlas-hero-video__media" muted loop playsInline autoPlay preload="none" aria-hidden="true" poster="/img/plant/2.jpg" />
       <div className="atlas-hero-video__tint" aria-hidden="true" />
     </div>
