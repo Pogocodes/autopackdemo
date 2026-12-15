@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { Marquee } from '@/components/ui/marquee'
 
 type LayoutProps = {
   items: string[]
@@ -18,21 +19,23 @@ function ClientColumns({ items, columns, breakpoint }: LayoutProps) {
   return (
     <div className={`client-marquee__layout client-marquee__layout--${breakpoint}`} aria-hidden="true">
       {splitIntoColumns(items, columns).map((columnItems, columnIndex) => (
-        <div
-          className="client-marquee__column"
+        <Marquee
+          aria-hidden="true"
+          ariaRole="presentation"
+          pauseOnHover
+          repeat={3}
+          reverse={columnIndex % 2 === 1}
+          vertical
+          tabIndex={-1}
+          className="client-marquee__column [--duration:42s] [--gap:.65rem]"
           key={`${breakpoint}-${columnIndex}`}
-          style={{ ['--column-index' as string]: columnIndex } as CSSProperties}
+          style={{
+            ['--column-index' as string]: columnIndex,
+            ['--duration' as string]: `${42 + columnIndex * 4}s`,
+          } as CSSProperties}
         >
-          <div className="client-marquee__track">
-            {[0, 1].map((copy) => (
-              <ul className="client-marquee__items" key={copy}>
-                {columnItems.map((name, index) => (
-                  <li className="client-marquee__item" key={`${index}-${name}`}>{name}</li>
-                ))}
-              </ul>
-            ))}
-          </div>
-        </div>
+          {columnItems.map((name) => <div className="client-marquee__item" key={name}>{name}</div>)}
+        </Marquee>
       ))}
     </div>
   )
