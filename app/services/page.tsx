@@ -14,8 +14,8 @@ export default function ServicesPage() {
     <>
       <PageHero
         eyebrow="After-sales"
-        title="Our commitment begins after the sale."
-        text="Service, annual maintenance contracts and original spares to keep your Autopack machines at their rated output."
+        title="Reliable Support. Genuine Spares. Lasting Performance."
+        text="Service, annual maintenance contracts and original spares for Autopack packaging machines."
         crumbs={[{ href: '/services', label: 'Services & Spares' }]}
       />
       <div className="mx-auto flex max-w-7xl flex-col gap-16 px-6 py-16 md:py-24">

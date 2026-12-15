@@ -53,12 +53,14 @@ export default function InfrastructurePage() {
         <div className="mx-auto max-w-7xl px-6 py-16">
           <h2 className="text-2xl font-bold tracking-tight">Manufacturing works</h2>
           <ul className="mt-8 grid gap-4 md:grid-cols-3">
-            {company.works.map((w) => (
-              <li key={w.label} className="rounded-md border border-border bg-card p-5">
-                <h3 className="font-semibold">{w.label}</h3>
+          {company.works.map((w, i) => (
+            <li key={w.label} className="rounded-md border border-border bg-card p-5 transition-colors hover:border-primary/50">
+              <a className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary" href={['https://maps.app.goo.gl/QkZGrmAb9DCPW4ng9', 'https://maps.app.goo.gl/7iBiUycryqdafb9YA', 'https://maps.app.goo.gl/zdxR2vTuczHwZ4o68'][i]} target="_blank" rel="noopener noreferrer">
+              <h3 className="font-semibold group-hover:text-primary">{w.label} <span aria-hidden="true">↗</span></h3>
                 <address className="mt-2 text-sm not-italic leading-relaxed text-muted-foreground">
                   {w.lines.map((l) => <span key={l} className="block">{l}</span>)}
                 </address>
+              </a>
               </li>
             ))}
           </ul>

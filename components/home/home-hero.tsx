@@ -1,6 +1,6 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
+import { HeroVideo } from '@/components/home/hero-video'
 
 export function HomeHero() {
   return (
@@ -17,21 +17,14 @@ export function HomeHero() {
         </div>
       </div>
       <div className="atlas-hero__image-wrap">
-        <Image
-          src="/img/machines/rlf.jpg"
-          alt="Autopack rotary liquid filling machine"
-          fill
-          priority
-          sizes="(min-width: 1100px) 62vw, 100vw"
-          className="atlas-hero__image"
-        />
-        <div className="atlas-image-label"><span>01 / Filling systems</span><span>Rotary liquid filling</span></div>
+        <HeroVideo />
+        <div className="atlas-image-label"><span>Filling systems</span><span>Monoblock liquid filling and capping</span></div>
         <Link href="/machines/filling" className="atlas-image-action" aria-label="Explore filling machines"><ArrowUpRight size={22} aria-hidden="true" /></Link>
       </div>
       <div className="atlas-hero__index" aria-label="Company overview">
-        <span><b>01</b> Five machine families</span>
-        <span><b>02</b> Mumbai · India</span>
-        <span><b>03</b> Manufacturing in Mumbai and Mangalore</span>
+        <span>Five machine families</span>
+        <span>Mumbai · India</span>
+        <span>Manufacturing in Mumbai and Mangalore</span>
       </div>
     </section>
   )

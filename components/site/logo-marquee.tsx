@@ -24,7 +24,7 @@ function Row({ logos, reverse, duration }: { logos: string[]; reverse?: boolean;
               alt={i >= logos.length ? '' : 'Autopack client logo'}
               width={230}
               height={100}
-              className="max-h-16 w-auto max-w-40 object-contain mix-blend-multiply grayscale transition duration-300 hover:grayscale-0"
+              className="max-h-16 w-auto max-w-40 object-contain"
             />
           </li>
         ))}

@@ -17,7 +17,7 @@ export function HomeFeatured() {
   return (
     <section className="atlas-featured">
       <div className="atlas-featured__head">
-        <p className="atlas-kicker"><span>02 / Machines in focus</span></p>
+        <p className="atlas-kicker"><span>Machines in focus</span></p>
         <h2>Designed around<br /><em>the product and process.</em></h2>
         <Link href="/machines" className="atlas-text-link">Browse all machines <ArrowUpRight size={17} aria-hidden="true" /></Link>
       </div>
@@ -25,15 +25,14 @@ export function HomeFeatured() {
         <Link href={`/machines/${lead.category}/${lead.slug}`} className="atlas-featured__lead">
           <div className="atlas-featured__lead-photo">
             {lead.images[0] ? <Image src={lead.images[0]} alt={lead.name} fill sizes="(min-width: 900px) 58vw, 100vw" className="atlas-featured__lead-img" /> : <div className="atlas-image-pending">Machine photograph not available</div>}
-            <span className="atlas-featured__photo-label">Featured machine / 01</span>
+            <span className="atlas-featured__photo-label">Featured machine</span>
             <span className="atlas-featured__photo-arrow"><ArrowUpRight size={20} aria-hidden="true" /></span>
           </div>
           <div className="atlas-featured__lead-caption"><div><p>{lead.models.join(' / ')}</p><h3>{lead.name}</h3></div><span>View machine <ArrowUpRight size={16} aria-hidden="true" /></span></div>
         </Link>
         <div className="atlas-featured__list" aria-label="More selected machines">
-          {others.map((machine, index) => (
+          {others.map((machine) => (
             <Link href={`/machines/${machine.category}/${machine.slug}`} className="atlas-featured__row" key={machine.slug}>
-              <span className="atlas-featured__row-num">0{index + 2}</span>
               <span className="atlas-featured__thumb">
                 {machine.images[0] ? <Image src={machine.images[0]} alt="" fill sizes="120px" className="atlas-featured__thumb-img" /> : <span className="atlas-image-pending">Image pending</span>}
               </span>

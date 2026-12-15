@@ -12,14 +12,14 @@ export const metadata: Metadata = {
 function ClientList({ title, items }: { title: string; items: string[] }) {
   const sorted = [...items].sort((a, b) => a.localeCompare(b))
   return (
-    <section className="flex flex-col gap-6">
-      <div className="flex items-baseline justify-between border-b border-border pb-3">
-        <h2 className="text-2xl font-bold tracking-tight">{title}</h2>
-        <span className="font-mono text-xs text-muted-foreground">{items.length} listed</span>
+    <section className="client-showcase">
+      <div className="client-showcase__head">
+        <div><p className="font-mono text-xs uppercase tracking-[.18em] text-primary">Autopack published list</p><h2>{title}</h2></div>
+        <span>{items.length}<small> companies listed</small></span>
       </div>
-      <ul className="columns-1 gap-8 sm:columns-2 lg:columns-3">
+      <ul className="client-showcase__grid">
         {sorted.map((c) => (
-          <li key={c} className="break-inside-avoid py-1.5 leading-relaxed">{c}</li>
+          <li key={c}>{c}</li>
         ))}
       </ul>
     </section>
@@ -38,7 +38,8 @@ export default function ClientelePage() {
       <div className="py-12">
         <LogoMarquee rows={3} />
       </div>
-      <div className="mx-auto flex max-w-7xl flex-col gap-14 px-6 pb-20">
+      <div className="mx-auto flex max-w-7xl flex-col gap-16 px-6 pb-20 pt-8">
+        <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">The names below are reproduced from Autopack’s published client lists. Logo files are displayed separately because the supplied assets do not map reliably to individual names.</p>
         <ClientList title="National clients" items={clientsNational} />
         <ClientList title="International clients" items={clientsInternational} />
       </div>

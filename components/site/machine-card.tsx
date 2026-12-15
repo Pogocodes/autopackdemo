@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ImageOff } from 'lucide-react'
-import { type Machine, machineHref, modelLabel, primaryModel } from '@/lib/catalog'
+import { categories, type Machine, machineHref, modelLabel, primaryModel } from '@/lib/catalog'
 import { cn } from '@/lib/utils'
 
 export function MachinePhoto({ machine, className, sizes }: { machine: Machine; className?: string; sizes?: string }) {
@@ -41,6 +41,7 @@ export function StatusBadge({ machine }: { machine: Machine }) {
 }
 
 export function MachineCard({ machine }: { machine: Machine }) {
+  const family = categories.find((category) => category.id === machine.category)?.name
   return (
     <Link
       href={machineHref(machine)}
@@ -54,6 +55,7 @@ export function MachineCard({ machine }: { machine: Machine }) {
       </div>
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex flex-wrap items-center gap-2">
+          {family && <span className="font-mono text-[11px] uppercase tracking-wider text-primary">{family.replace(' Machines', '')}</span>}
           {machine.automation && (
             <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">{machine.automation}</span>
           )}

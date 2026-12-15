@@ -7,7 +7,7 @@ export function HomeCategories() {
   return (
     <section className="atlas-section atlas-range" id="machine-range">
       <div className="atlas-section__head">
-        <p className="atlas-kicker"><span>01 / The machine atlas</span></p>
+        <p className="atlas-kicker"><span>The machine atlas</span></p>
         <div>
           <h2>Five families.<br /><em>One production floor.</em></h2>
           <p className="atlas-section__lede">Explore the equipment by the task it performs. Each family opens into the published machine range.</p>
@@ -22,7 +22,6 @@ export function HomeCategories() {
           >
             <div className="atlas-range__photo">
               <Image src={category.image} alt="" fill sizes="(min-width: 900px) 33vw, 100vw" className="atlas-range__img" />
-              <span className="atlas-range__number">0{index + 1}</span>
               <span className="atlas-range__arrow"><ArrowUpRight size={20} aria-hidden="true" /></span>
             </div>
             <div className="atlas-range__caption">

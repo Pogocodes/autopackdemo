@@ -25,6 +25,8 @@ These are extraction counts. They do not mean the underlying claims have been in
 - Product names, model references and specifications tied to source pages
 - Company-listed sectors and applications
 - Client names explicitly listed by Autopack
+- Company history years and milestone descriptions are taken from the cleaned `company-content.json` history extracted from Autopack's About page. The redesigned timeline groups entries by the six published years: 1978, 1988, 1998, 2005, 2007 and 2018.
+- The ECharts globe markers use the source-listed export markets in `company-content.json`; the page labels them as markets listed by Autopack and notes that current installations are not independently confirmed.
 
 ## Incomplete product records
 

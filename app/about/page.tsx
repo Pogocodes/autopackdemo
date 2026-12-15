@@ -1,82 +1,45 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { EnquiryBand, PageHero, SectionHeading } from '@/components/site/primitives'
-import { exportCountries, groupCompanies, keyFacts, milestones, sectors } from '@/lib/company'
+import { ArrowUpRight } from 'lucide-react'
+import { EnquiryBand, PageHero } from '@/components/site/primitives'
+import { GlobalPresenceGlobe } from '@/components/company/global-presence-globe'
+import { groupCompanies, historyTimeline, keyFacts, sectors } from '@/lib/company'
 
 export const metadata: Metadata = {
   title: 'About Autopack',
-  description:
-    'Established in 1978 in Mumbai, Autopack Machines designs and manufactures automatic and semi-automatic packaging machinery from its Mumbai and Mangalore facilities.'
+  description: 'The company profile, manufacturing history and export markets listed by Autopack Machines Pvt. Ltd., established in Mumbai in 1978.',
 }
 
 export default function AboutPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Since 1978"
-        title="Packaging machinery, engineered in India for the world."
-        text="Autopack Machines Pvt. Ltd. was established in 1978 to manufacture and supply automatic and semi-automatic packaging machines. Our first machine was designed for Colgate’s tooth powder filling."
-        crumbs={[{ href: '/about', label: 'About' }]}
-      />
+      <PageHero eyebrow="Company profile · Since 1978" title="Packaging machinery, engineered in India." text="Autopack Machines Pvt. Ltd. was established in 1978 to manufacture automatic and semi-automatic packaging machines. Its first machine was designed for Colgate tooth powder filling." crumbs={[{ href: '/about', label: 'About' }]} />
 
-      <section className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:py-24 lg:grid-cols-2 lg:gap-16">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-steel">
-          <Image src="/img/company/about.jpg" alt="Autopack Machines facility" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-        </div>
-        <div className="flex flex-col justify-center gap-6">
-          <SectionHeading
-            eyebrow="Who we are"
-            title="One-stop packaging solutions"
-            text={`Autopack offers filling, capping and wrapping machines with allied equipment for turnkey lines, serving ${sectors.join(', ').toLowerCase()} industries.`}
-          />
-          <dl className="grid grid-cols-2 gap-6 border-t border-border pt-6">
-            {keyFacts.map((f) => (
-              <div key={f.label} className="flex flex-col gap-1">
-                <dt className="order-2 text-sm text-muted-foreground">{f.label}</dt>
-                <dd className="order-1 font-mono text-3xl font-semibold">{f.value}</dd>
-              </div>
-            ))}
-          </dl>
+      <section className="about-profile">
+        <div className="about-profile__image"><Image src="/img/plant/2.jpg" alt="Autopack filling and capping equipment on a production floor" fill sizes="(min-width: 900px) 56vw, 100vw" className="object-cover" /></div>
+        <div className="about-profile__copy">
+          <p className="about-eyebrow">Designed around production</p>
+          <h2>From a first machine to complete packaging lines.</h2>
+          <p>Autopack’s published profile covers filling, capping and wrapping machinery, allied equipment and turnkey projects. Its listed sectors include {sectors.slice(0, 5).join(', ').toLowerCase()} and others.</p>
+          <dl className="about-facts">{keyFacts.map((fact) => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}</dl>
         </div>
       </section>
 
-      <section className="bg-ink text-ink-foreground">
-        <div className="mx-auto max-w-7xl px-6 py-16 md:py-24">
-          <SectionHeading invert eyebrow="Milestones" title="How Autopack grew" />
-          <ol className="mt-12 grid gap-px overflow-hidden rounded-md bg-ink-foreground/10 sm:grid-cols-2 lg:grid-cols-3">
-            {milestones.map((m, i) => (
-              <li key={m} className="flex gap-4 bg-ink p-6">
-                <span className="font-mono text-sm text-signal" aria-hidden="true">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <p className="leading-relaxed text-ink-foreground/85">{m}</p>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-6 font-mono text-xs text-ink-foreground/55">Shown in the order published by Autopack; dates other than 1978 are not stated on the source site.</p>
-        </div>
+      <section className="about-history">
+        <div className="about-history__head"><p className="about-eyebrow">Company history</p><h2>Milestones in the<br /><em>making of Autopack.</em></h2><p>Chronology and descriptions follow the milestones published in Autopack’s company profile.</p></div>
+        <ol className="about-timeline">
+          {historyTimeline.map((milestone) => <li className="about-timeline__item" key={milestone.year}><span className="about-timeline__dot" aria-hidden="true" /><time className="about-timeline__year">{milestone.year}</time><ul>{milestone.events.map((event) => <li key={event}>{event}</li>)}</ul></li>)}
+        </ol>
       </section>
 
-      <section className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:py-24 lg:grid-cols-2">
-        <div className="flex flex-col gap-6">
-          <SectionHeading eyebrow="Global presence" title="Machines exported to 20+ countries" text="Autopack machines operate across five continents. Export markets include:" />
-          <ul className="flex flex-wrap gap-2">
-            {exportCountries.map((c) => (
-              <li key={c} className="rounded-full border border-border bg-card px-3 py-1 text-sm">{c}</li>
-            ))}
-          </ul>
-        </div>
-        <div className="flex flex-col gap-6">
-          <SectionHeading eyebrow="Group companies" title="Vertically integrated" />
-          <ul className="flex flex-col gap-4">
-            {groupCompanies.map((g) => (
-              <li key={g.name} className="rounded-md border border-border bg-card p-5">
-                <h3 className="font-semibold">{g.name}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{g.text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <section className="about-presence">
+        <div className="about-presence__copy"><p className="about-eyebrow">Global presence</p><h2>Markets listed by Autopack.</h2><p>The source company content lists export markets across Asia, Africa, Europe, Oceania and North America. Select a marker to identify a listed market.</p><p className="about-presence__caveat">The map reflects source-published market names, not independently confirmed current installations.</p></div>
+        <GlobalPresenceGlobe />
+      </section>
+
+      <section className="about-group">
+        <div className="about-group__image"><Image src="/img/plant/2.jpg" alt="Equipment and manufacturing work at Autopack" fill sizes="(min-width: 900px) 40vw, 100vw" className="object-cover" /></div>
+        <div className="about-group__copy"><p className="about-eyebrow">Group companies</p><h2>Engineering capabilities around the machine.</h2>{groupCompanies.map((group) => <article key={group.name}><h3>{group.name}</h3><p>{group.text}</p></article>)}<a href="/infrastructure" className="about-link">Explore infrastructure <ArrowUpRight size={16} aria-hidden="true" /></a></div>
       </section>
       <EnquiryBand />
     </>

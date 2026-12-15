@@ -11,7 +11,7 @@ export function HomeCapability() {
         <span className="atlas-capability__stamp">Autopack / Manufacturing</span>
       </div>
       <div className="atlas-capability__copy">
-        <p className="atlas-kicker"><span>05 / The making of a machine</span></p>
+        <p className="atlas-kicker"><span>The making of a machine</span></p>
         <h2>Engineering starts<br />before the <em>assembly.</em></h2>
         <p>{infrastructure.intro} The company’s published information also describes an in-house tool room and innovation centre.</p>
         <div className="atlas-capability__facts"><div><strong>1978</strong><span>Company established</span></div><div><strong>3</strong><span>Works locations listed</span></div></div>

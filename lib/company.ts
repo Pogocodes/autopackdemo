@@ -45,19 +45,16 @@ export const sectors = [
   'Distilleries',
 ]
 
-export const milestones = [
-  'Autopack Machines established in 1978 to manufacture and supply automatic and semi-automatic packaging machines.',
-  'First manufacturing unit set up at Saki Naka, Mumbai.',
-  'First machine designed and supplied to Colgate for tooth powder filling.',
-  'Started our own export company for exporting machines.',
-  'First export order successfully executed.',
-  'Second manufacturing unit started at Dombivli, Thane.',
-  'Third manufacturing unit started at Mangalore.',
-  'Commenced turnkey projects — supplying filling, capping and wrapping machines along with allied machines.',
-  'Started vertical integration.',
-  'Bagged first single largest order, worth over Rs. 10 crores, from IOCL.',
-  'Started exports to the USA.',
+export const historyTimeline = [
+  { year: '1978', events: ['Autopack established to manufacture automatic and semi-automatic packaging machines.', 'First manufacturing unit opened at Saki Naka, Mumbai.', 'First machine designed and supplied for Colgate tooth powder filling.'] },
+  { year: '1988', events: ['An export company was started and the first export order was executed.', 'Second manufacturing unit opened at Dombivli, Thane.'] },
+  { year: '1998', events: ['Third manufacturing unit opened at Mangalore.'] },
+  { year: '2005', events: ['Turnkey projects began, covering filling, capping, wrapping and allied equipment.'] },
+  { year: '2007', events: ['Vertical integration began.'] },
+  { year: '2018', events: ['The company profile records a largest single order from IOCL.', 'Exports to the USA began.'] },
 ]
+
+export const milestones = historyTimeline.flatMap(({ year, events }) => events.map((event) => `${year} — ${event}`))
 
 export const groupCompanies = [
   {
