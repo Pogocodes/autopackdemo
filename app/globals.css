@@ -393,55 +393,6 @@
 .timeline-journey__animated { display:block; }
 .timeline-journey__viewport { display:flex; height:100svh; min-height:min(100svh,38rem); max-height:58rem; align-items:center; overflow:hidden; }
 .timeline-journey__track { flex:none; }
-.machine-motion-preview { min-height:100vh; background:#f4f2ec; color:#172127; }
-.machine-motion-preview__bar { display:flex; min-height:3.7rem; align-items:center; justify-content:space-between; gap:1rem; border-bottom:1px solid #cfcec7; padding:.75rem max(1.25rem,calc((100vw - 1440px)/2)); color:#58636a; font:500 .65rem var(--font-plex-mono),monospace; letter-spacing:.08em; text-transform:uppercase; }
-.machine-motion-preview__bar a { display:inline-flex; align-items:center; gap:.5rem; color:#172127; }
-.machine-motion-preview__bar span { display:inline-flex; align-items:center; gap:.6rem; }
-.machine-motion-preview__bar i { width:.35rem; height:.35rem; border-radius:50%; background:#244de3; }
-.machine-motion { overflow:hidden; }
-.machine-motion__body { display:grid; grid-template-columns:minmax(15rem,.7fr) minmax(28rem,1.5fr) minmax(16rem,.66fr); align-items:center; gap:clamp(1.5rem,3vw,3.5rem); max-width:1600px; min-height:min(830px,calc(100svh - 3.7rem)); margin:0 auto; padding:clamp(2.5rem,5vw,5rem) max(1.5rem,calc((100vw - 1440px)/2)); }
-.machine-motion__intro,.machine-motion__facts,.machine-motion__visual { min-width:0; }
-.machine-motion__eyebrow,.machine-motion__label { color:#244de3; font:500 .65rem/1.5 var(--font-plex-mono),monospace; letter-spacing:.12em; text-transform:uppercase; }
-.machine-motion__intro h1 { max-width:11ch; margin-top:1.2rem; font-size:clamp(2.5rem,3.55vw,4.4rem); font-weight:560; line-height:.96; letter-spacing:-.065em; }
-.machine-motion__summary { max-width:25rem; margin-top:1.5rem; color:#58636a; font-size:.9rem; line-height:1.75; }
-.machine-motion__models { margin-top:2rem; padding-top:1.1rem; border-top:1px solid #cfcec7; }
-.machine-motion__models ul { display:flex; flex-wrap:wrap; gap:.45rem; margin-top:.7rem; }
-.machine-motion__models li { border:1px solid #cecec8; background:rgba(255,255,255,.35); padding:.45rem .55rem; color:#36434a; font:500 .63rem/1.4 var(--font-plex-mono),monospace; }
-.machine-motion__cta { display:inline-flex; align-items:center; gap:.75rem; margin-top:2rem; background:#172127; padding:.85rem 1rem; color:#f9f8f4; font-size:.78rem; font-weight:650; transition:background .2s,transform .2s; }
-.machine-motion__cta:hover { transform:translateY(-2px); background:#244de3; }
-.machine-motion__text-link { display:flex; width:fit-content; align-items:center; gap:.45rem; margin-top:1.1rem; color:#58636a; font-size:.7rem; }
-.machine-motion__text-link:hover { color:#244de3; }
-.machine-motion__visual-meta { display:flex; justify-content:space-between; gap:1rem; color:#515b60; font:500 .58rem var(--font-plex-mono),monospace; letter-spacing:.08em; text-transform:uppercase; }
-.machine-motion__stage { position:relative; min-height:clamp(390px,51vw,690px); margin-top:.65rem; overflow:hidden; isolation:isolate; background:linear-gradient(180deg,#7b8085 0%,#b9bbba 62%,#f6f5ef 100%); }
-.machine-motion__ambient { position:absolute; z-index:-1; inset:0; background:radial-gradient(ellipse at 52% 48%,rgba(58,98,151,.23),transparent 60%); }
-.machine-motion__word { position:absolute; z-index:0; top:7%; left:50%; transform:translateX(-50%); color:rgba(15,27,35,.16); font:700 clamp(4rem,12vw,10rem)/.9 var(--font-sans); letter-spacing:-.09em; white-space:nowrap; user-select:none; }
-.machine-motion__art { position:absolute; z-index:1; inset:5% 0 8%; transform-style:preserve-3d; }
-.machine-motion__frame { position:absolute; inset:0; visibility:hidden; opacity:0; }
-.machine-motion__frame.is-active { visibility:visible; opacity:1; }
-.machine-motion__frame img { user-select:none; }
-.machine-motion__sheen { position:absolute; z-index:2; inset:0; pointer-events:none; background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.48) 50%,transparent 60%) 145% center/280% 100% no-repeat; mix-blend-mode:screen; }
-.machine-motion__floor { position:absolute; z-index:0; right:13%; bottom:9%; left:13%; height:4%; transform:translateY(50%); border-radius:50%; background:radial-gradient(closest-side,rgba(22,31,36,.27),transparent); filter:blur(9px); }
-.machine-motion__hint { position:absolute; z-index:3; right:1rem; bottom:1rem; display:flex; align-items:center; gap:.4rem; color:rgba(23,33,39,.66); font:500 .56rem var(--font-plex-mono),monospace; letter-spacing:.07em; text-transform:uppercase; }
-.machine-motion__gallery { display:flex; flex-wrap:wrap; align-items:center; gap:.65rem; margin-top:.85rem; }
-.machine-motion__thumb { display:flex; align-items:center; gap:.4rem; border:1px solid #cbc9c1; padding:.25rem .4rem .25rem .25rem; color:#58636a; font:500 .58rem var(--font-plex-mono),monospace; text-transform:uppercase; transition:border-color .2s,color .2s,background .2s; }
-.machine-motion__thumb-image { display:block; width:2.7rem; height:1.8rem; background-color:#b8babc; background-repeat:no-repeat; }
-.machine-motion__thumb:hover,.machine-motion__thumb.is-active { border-color:#244de3; background:#fffefa; color:#172127; }
-.machine-motion__gallery-note { flex-basis:100%; margin-top:.1rem; color:#737a7b; font-size:.62rem; }
-.machine-motion__facts { align-self:center; border-top:2px solid #244de3; padding-top:1.1rem; }
-.machine-motion__facts dl { margin-top:.4rem; }
-.machine-motion__facts dl>div { border-bottom:1px solid #cfcec7; padding:1rem 0; }
-.machine-motion__facts dt { display:flex; align-items:center; gap:.55rem; color:#667074; font-size:.68rem; }
-.machine-motion__facts dt span { color:#244de3; font:500 .58rem var(--font-plex-mono),monospace; }
-.machine-motion__facts dd { margin-top:.45rem; font-size:.84rem; font-weight:580; line-height:1.5; }
-.machine-motion__suitable { margin-top:1.8rem; }
-.machine-motion__suitable p { margin-top:.65rem; color:#58636a; font-size:.72rem; line-height:1.7; }
-.machine-motion__arrow-link { display:flex; align-items:center; gap:.6rem; margin-top:1.6rem; color:#244de3; font-size:.72rem; font-weight:650; }
-.machine-motion__arrow-link svg { transform:rotate(135deg); }
-.machine-motion__disclaimer { max-width:1600px; margin:0 auto; border-top:1px solid #cfcec7; padding:1rem max(1.5rem,calc((100vw - 1440px)/2)) 1.4rem; color:#737a7b; font-size:.64rem; line-height:1.6; }
-@media(max-width:1200px) { .machine-motion__body { grid-template-columns:minmax(15rem,.75fr) minmax(24rem,1.25fr); } .machine-motion__facts { grid-column:1/-1; display:grid; grid-template-columns:1fr 2fr; gap:0 2rem; } .machine-motion__facts>.machine-motion__label { align-self:end; } .machine-motion__facts dl { grid-column:1/-1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; } .machine-motion__facts dl>div { border-top:1px solid #cfcec7; } .machine-motion__suitable { grid-column:1/-1; } }
-@media(max-width:760px) { .machine-motion__body { grid-template-columns:minmax(0,1fr); gap:2rem; padding:2.3rem 1.25rem; } .machine-motion__intro h1 { max-width:14ch; font-size:clamp(2.6rem,11vw,4.3rem); } .machine-motion__visual { grid-row:2; } .machine-motion__stage { min-height:clamp(340px,76vw,540px); } .machine-motion__facts { grid-column:auto; display:block; } .machine-motion__facts dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 1rem; } .machine-motion__disclaimer { padding-right:1.25rem; padding-left:1.25rem; } }
-@media(max-width:520px) { .machine-motion-preview__bar { font-size:.55rem; } .machine-motion-preview__bar span { gap:.35rem; } .machine-motion__visual-meta { font-size:.48rem; } .machine-motion__gallery { gap:.4rem; } .machine-motion__thumb { gap:.3rem; font-size:.52rem; } .machine-motion__thumb-image { width:2.2rem; height:1.6rem; } .machine-motion__facts dl { grid-template-columns:1fr; } }
-@media(prefers-reduced-motion:reduce) { .machine-motion__cta,.machine-motion__thumb { transition:none; } }
 .about-presence { display:grid; grid-template-columns:.75fr 1.25fr; align-items:center; gap:3rem; padding:clamp(4rem,8vw,7rem) max(1.5rem,calc((100vw - 1280px)/2)); background:#eaf1f7; }
 .about-presence__copy h2 { max-width:10ch; }
 .about-presence__caveat { font-size:.78rem; }
