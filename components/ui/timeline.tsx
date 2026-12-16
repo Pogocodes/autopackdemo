@@ -143,88 +143,60 @@ export default function Timeline({
       return;
     }
 
+    const titleSplits: Partial<Record<string, SplitTextInstance>> = {};
+    const descriptionSplits: Partial<Record<string, SplitTextInstance>> = {};
+    const trackWidth = 5 + 30 + 5 + panelWidth + 5;
+    const getHorizontalDistance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
     const context = gsap.context(() => {
-      const titleSplits: Partial<Record<string, SplitTextInstance>> = {};
-      const descriptionSplits: Partial<Record<string, SplitTextInstance>> = {};
-      const trackWidth = 5 + 30 + 5 + panelWidth + 5;
       gsap.set(track, { width: `${trackWidth}vw`, x: 0 });
-      let horizontal: gsap.core.Timeline | undefined;
+      const items = allJourneyItems;
 
-      const build = () => {
-        const horizontalDistance = Math.max(0, track.scrollWidth - viewport.clientWidth);
-        if (horizontalDistance < 1) return;
-
-        const line = section.querySelector<HTMLElement>(".journey-line");
-        const items = allJourneyItems;
-
-        items.forEach((item) => {
-          const title = section.querySelector<HTMLElement>(`.title-${item.id}`);
-          const description = section.querySelector<HTMLElement>(`.description-${item.id}`);
-          if (title) titleSplits[item.id] = new SplitText(title, { type: "lines", mask: "lines" });
-          if (description) descriptionSplits[item.id] = new SplitText(description, { type: "lines", mask: "lines" });
-          gsap.set(`.jl-${item.id}`, {
-            scaleY: 0,
-            transformOrigin: topJourneyData.some((topItem) => topItem.id === item.id) ? "bottom bottom" : "top top",
-          });
-          gsap.set(`.jd-${item.id}`, { scale: 0 });
+      items.forEach((item) => {
+        const title = section.querySelector<HTMLElement>(`.title-${item.id}`);
+        const description = section.querySelector<HTMLElement>(`.description-${item.id}`);
+        if (title) titleSplits[item.id] = new SplitText(title, { type: "lines", mask: "lines" });
+        if (description) descriptionSplits[item.id] = new SplitText(description, { type: "lines", mask: "lines" });
+        gsap.set(`.jl-${item.id}`, {
+          scaleY: 0,
+          transformOrigin: topJourneyData.some((topItem) => topItem.id === item.id) ? "bottom bottom" : "top top",
         });
-
-        const timeline = gsap.timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: {
-            trigger: section,
-            pin: section,
-            start: "top top",
-            end: `+=${horizontalDistance}`,
-            scrub: true,
-            pinSpacing: true,
-            invalidateOnRefresh: true,
-            anticipatePin: 1,
-          },
-        });
-        timeline.to(track, { x: -horizontalDistance, duration: 1 }, 0);
-        if (line) timeline.to(line, { width: "98%", duration: 1 }, 0);
-
-        items.forEach((item, index) => {
-          const position = items.length === 1 ? 0.08 : 0.04 + (index / (items.length - 1)) * 0.62;
-          const titleLines = titleSplits[item.id]?.lines ?? [];
-          const descriptionLines = descriptionSplits[item.id]?.lines ?? [];
-          timeline
-            .to(`.jl-${item.id}`, { scaleY: 1, duration: Math.min(0.12, normalizedDuration * 0.08) }, position)
-            .to(`.jd-${item.id}`, { scale: 1, duration: Math.min(0.12, normalizedDuration * 0.08) }, position)
-            .fromTo(titleLines, { yPercent: 100 }, { yPercent: 0, duration: Math.min(0.16, normalizedDuration * 0.12), stagger: 0.02, ease: "power2.out" }, position + 0.08)
-            .fromTo(descriptionLines, { yPercent: 100 }, { yPercent: 0, duration: Math.min(0.16, normalizedDuration * 0.12), stagger: 0.02, ease: "power2.out" }, position + 0.08);
-        });
-        return timeline;
-      };
-
-      horizontal = build();
-      const resizeObserver = new ResizeObserver(() => {
-        horizontal?.scrollTrigger?.kill();
-        horizontal?.kill();
-        Object.values(titleSplits).forEach((split) => split?.revert());
-        Object.values(descriptionSplits).forEach((split) => split?.revert());
-        Object.keys(titleSplits).forEach((key) => delete titleSplits[key]);
-        Object.keys(descriptionSplits).forEach((key) => delete descriptionSplits[key]);
-        horizontal = build();
-        ScrollTrigger.refresh();
+        gsap.set(`.jd-${item.id}`, { scale: 0 });
       });
-      resizeObserver.observe(viewport);
-      const refresh = () => ScrollTrigger.refresh();
-      window.addEventListener("load", refresh);
-      ScrollTrigger.refresh();
 
-      return () => {
-        resizeObserver.disconnect();
-        window.removeEventListener("load", refresh);
-        horizontal?.scrollTrigger?.kill();
-        horizontal?.kill();
-        Object.values(titleSplits).forEach((split) => split?.revert());
-        Object.values(descriptionSplits).forEach((split) => split?.revert());
-      };
+      const line = section.querySelector<HTMLElement>(".journey-line");
+      const timeline = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: {
+          trigger: section,
+          pin: section,
+          start: "top top",
+          end: () => `+=${Math.max(1, getHorizontalDistance())}`,
+          scrub: true,
+          pinSpacing: true,
+          invalidateOnRefresh: true,
+          anticipatePin: 1,
+        },
+      });
+      timeline.to(track, { x: () => -getHorizontalDistance(), duration: 1 }, 0);
+      if (line) timeline.to(line, { width: "98%", duration: 1 }, 0);
+
+      items.forEach((item, index) => {
+        const position = items.length === 1 ? 0.08 : 0.04 + (index / (items.length - 1)) * 0.52;
+        const titleLines = titleSplits[item.id]?.lines ?? [];
+        const descriptionLines = descriptionSplits[item.id]?.lines ?? [];
+        timeline
+          .to(`.jl-${item.id}`, { scaleY: 1, duration: Math.min(0.12, normalizedDuration * 0.08) }, position)
+          .to(`.jd-${item.id}`, { scale: 1, duration: Math.min(0.12, normalizedDuration * 0.08) }, position)
+          .fromTo(titleLines, { yPercent: 100 }, { yPercent: 0, duration: Math.min(0.16, normalizedDuration * 0.12), stagger: 0.02, ease: "power2.out" }, position + 0.08)
+          .fromTo(descriptionLines, { yPercent: 100 }, { yPercent: 0, duration: Math.min(0.16, normalizedDuration * 0.12), stagger: 0.02, ease: "power2.out" }, position + 0.08);
+      });
     }, section);
 
-    return () => context.revert();
+    return () => {
+      context.revert();
+      Object.values(titleSplits).forEach((split) => split?.revert());
+      Object.values(descriptionSplits).forEach((split) => split?.revert());
+    };
   }, [allJourneyItems, mobileLayout, normalizedDuration, panelWidth, reducedMotion, topJourneyData]);
 
   return (
